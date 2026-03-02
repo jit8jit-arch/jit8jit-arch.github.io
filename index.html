@@ -1058,6 +1058,41 @@ body {
 .vb-chip.vb-total .vc-sub { color: rgba(255,255,255,0.4); }
 
 /* ═══════════════════════════
+   POOL SYSTEM TYPE BUTTONS
+   ═══════════════════════════ */
+.pool-sys-btn {
+  background: var(--fill3);
+  border: 1.5px solid var(--sep);
+  border-radius: var(--radius-card);
+  padding: 14px 10px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+  font-family: inherit;
+  width: 100%;
+}
+.pool-sys-btn:hover {
+  border-color: var(--ios-blue);
+  background: var(--fill2);
+}
+.pool-sys-btn.active {
+  background: linear-gradient(135deg, #0D2137, #163352);
+  border-color: var(--ios-blue);
+  box-shadow: 0 2px 12px rgba(0,122,255,0.25);
+}
+.psb-icon { font-size: 22px; margin-bottom: 5px; }
+.psb-name {
+  font-size: 13px; font-weight: 700;
+  color: var(--label);
+  letter-spacing: -0.2px;
+}
+.pool-sys-btn.active .psb-name { color: white; }
+.psb-desc {
+  font-size: 11px; color: var(--label3); margin-top: 2px;
+}
+.pool-sys-btn.active .psb-desc { color: rgba(255,255,255,0.5); }
+
+/* ═══════════════════════════
    MODE TOGGLE (Brand vs Manual)
    ═══════════════════════════ */
 .mode-toggle {
@@ -1322,7 +1357,7 @@ body {
           <button class="pool-sys-btn" id="psBtn_skimmer" onclick="selectPoolSystem('skimmer')">
             <div class="psb-icon">🌊</div>
             <div class="psb-name">Skimmer Pool</div>
-            <div class="psb-desc">With optional balance tank</div>
+            <div class="psb-desc"></div>
           </button>
         </div>
       </div>
@@ -1407,15 +1442,8 @@ body {
 
       <!-- Skimmer extra volumes — same fields but optional -->
       <div id="evSkimmer" style="display:none;padding:10px 16px 14px;border-top:0.5px solid var(--sep);background:var(--fill3)">
-        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--label3);margin-bottom:10px">⊕ Additional Water Volumes — Skimmer System <span style="color:var(--ios-blue);font-weight:600;text-transform:none;letter-spacing:0;font-size:11px">(Optional)</span></div>
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--label3);margin-bottom:10px">⊕ Additional Water Volume — Skimmer System <span style="color:var(--ios-blue);font-weight:600;text-transform:none;letter-spacing:0;font-size:11px">(Optional)</span></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-          <div>
-            <label style="font-size:11px;font-weight:700;color:var(--label3);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">Balancing Tank Volume</label>
-            <div style="display:flex;align-items:center;gap:6px">
-              <input type="number" class="ios-input" id="evBalance" value="0" min="0" step="0.1" oninput="updatePoolCalc()" style="width:90px">
-              <span class="unit-label">m³</span>
-            </div>
-          </div>
           <div>
             <label style="font-size:11px;font-weight:700;color:var(--label3);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">Additional Water Volume</label>
             <div style="display:flex;align-items:center;gap:6px">
@@ -1423,8 +1451,10 @@ body {
               <span class="unit-label">m³</span>
             </div>
           </div>
+          <!-- hidden balance field kept for JS compatibility -->
+          <input type="hidden" id="evBalance" value="0">
         </div>
-        <div style="font-size:12px;color:var(--label3);margin-top:8px">💡 Optional — leave as 0 if not applicable. Entered volumes are added to pool volume for total system water volume</div>
+        <div style="font-size:12px;color:var(--label3);margin-top:8px">💡 Optional — added to pool volume for total system water volume</div>
       </div>
     </div>
 
@@ -1628,7 +1658,8 @@ body {
       <div class="card-row">
         <span class="row-label">Pool Enclosure</span>
         <div class="row-control">
-          <select class="ios-select" id="enclosure">
+          <select class="ios-select" id="enclosure" onchange="applyEnclosureDefaults()">
+            <option value="1.2">Outdoor — Windy / Exposed</option>
             <option value="1.0">Outdoor — No Cover</option>
             <option value="0.75">Outdoor — Pool Cover</option>
             <option value="0.5">Semi-enclosed</option>
@@ -1639,10 +1670,16 @@ body {
       <div class="card-row">
         <span class="row-label">Pool Location</span>
         <div class="row-control">
-          <select class="ios-select" id="poolLocation">
+          <select class="ios-select" id="poolLocation" onchange="applyEnclosureDefaults()">
             <option value="outdoor">Outdoor</option>
             <option value="indoor">Indoor</option>
           </select>
+        </div>
+      </div>
+      <!-- Auto-set hint -->
+      <div id="enclosureHint" style="padding:8px 16px 12px;font-size:12px;color:var(--ios-blue);display:none">
+        💡 <span id="enclosureHintText"></span>
+      </div>
         </div>
       </div>
     </div>
@@ -2198,6 +2235,76 @@ function updateWindFactors() {
   document.getElementById('wHeatDisp').textContent = w.h.toFixed(2);
   document.getElementById('wCoolDisp').textContent = w.c.toFixed(2);
   document.getElementById('wEvapDisp').textContent = w.e.toFixed(2);
+}
+
+// ── ENCLOSURE / LOCATION AUTO-DEFAULTS ──
+// UAE climate defaults per enclosure type:
+//   Outdoor No Cover   → Wind: Strong (≥16 km/h), Solar ON,  Irr: 866.56 W/m², Hrs: 6.4
+//   Outdoor Pool Cover → Wind: Moderate (8-16),   Solar ON,  Irr: 600 W/m²,    Hrs: 5.0
+//   Semi-enclosed      → Wind: Light (5-8),        Solar ON,  Irr: 500 W/m²,    Hrs: 4.0
+//   Fully Indoor       → Wind: < 5 km/h,           Solar OFF, Irr: 0,            Hrs: 0
+function applyEnclosureDefaults() {
+  const enc  = document.getElementById('enclosure').value;
+  const loc  = document.getElementById('poolLocation').value;
+  const windEl   = document.getElementById('windSpeed');
+  const solarChk = document.getElementById('solarCheck');
+  const irrEl    = document.getElementById('solarIrr');
+  const hrsEl    = document.getElementById('solarHrs');
+  const hint     = document.getElementById('enclosureHint');
+  const hintTxt  = document.getElementById('enclosureHintText');
+
+  let windVal, solarOn, irr, hrs, msg;
+
+  if (loc === 'indoor' || enc === '0.35') {
+    // Fully Indoor
+    windVal = 5;   solarOn = false; irr = 0;      hrs = 0;
+    msg = 'Indoor pool: Wind set to < 5 km/h, Solar Heat Gain disabled';
+  } else if (enc === '1.2') {
+    // Outdoor Windy / Exposed — Strong wind, factor 2.0
+    windVal = 20;  solarOn = true;  irr = 866.56; hrs = 6.4;
+    msg = 'Outdoor (windy/exposed): Wind ≥ 16 km/h (w = 2.0), Solar Irr 866.56 W/m², 6.4 hrs/day';
+  } else if (enc === '1.0') {
+    // Outdoor No Cover — Moderate wind
+    windVal = 16;  solarOn = true;  irr = 866.56; hrs = 6.4;
+    msg = 'Outdoor (no cover): Wind 8–16 km/h (w = 1.25), Solar Irr 866.56 W/m², 6.4 hrs/day';
+  } else if (enc === '0.75') {
+    // Outdoor with Pool Cover
+    windVal = 10;  solarOn = true;  irr = 600;    hrs = 5.0;
+    msg = 'Outdoor (covered): Wind 5–8 km/h (w = 1.25), Solar Irr 600 W/m², 5.0 hrs/day';
+  } else if (enc === '0.5') {
+    // Semi-enclosed
+    windVal = 5;   solarOn = true;  irr = 500;    hrs = 4.0;
+    msg = 'Semi-enclosed: Wind < 5 km/h (w = 1.0), Solar Irr 500 W/m², 4.0 hrs/day';
+  }
+
+  // Apply wind
+  windEl.value = windVal;
+  selWind = windVal;
+  document.querySelectorAll('.wind-table tbody tr').forEach(r => r.classList.remove('selected-wind'));
+  const rowEl = document.getElementById('wrow_' + windVal);
+  if (rowEl) rowEl.classList.add('selected-wind');
+  const w = windData[windVal];
+  document.getElementById('wHeatDisp').textContent = w.h.toFixed(2);
+  document.getElementById('wCoolDisp').textContent = w.c.toFixed(2);
+  document.getElementById('wEvapDisp').textContent = w.e.toFixed(2);
+
+  // Apply solar
+  solarChk.checked = solarOn;
+  const solarInputs = document.getElementById('solarInputs');
+  solarInputs.style.opacity = solarOn ? 1 : 0.4;
+  solarInputs.style.pointerEvents = solarOn ? '' : 'none';
+  if (solarOn) {
+    irrEl.value = irr;
+    hrsEl.value = hrs;
+    updateSolarCalc();
+  }
+
+  // Show hint
+  hint.style.display = 'block';
+  hintTxt.textContent = msg + ' — you can still adjust manually below.';
+
+  // Recalculate
+  updatePoolCalc();
 }
 
 // ── SOLAR ──
