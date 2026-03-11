@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1267,14 +1266,12 @@ body {
 .privacy-box a { color: var(--ios-cyan); }
 
 </style>
-
 </head>
 <body>
 
 <!-- ═══════════════════
      NAV BAR
      ═══════════════════ -->
-
 <nav class="nav-bar">
   <div class="nav-content">
     <div class="nav-logo">
@@ -1300,718 +1297,696 @@ body {
 <!-- ═══════════════════
      MAIN CONTENT
      ═══════════════════ -->
-
 <div class="main">
 
   <!-- ── PROJECT INFO ── -->
-
   <!-- ── POOL DIMENSIONS ── -->
-
   <div id="secDimensions">
     <div class="section-header">
       <div class="section-icon icon-teal">📐</div>
       <h2>Pool Dimensions</h2>
     </div>
 
-```
-<!-- Pool Shape & Depth + System Type all in one card -->
-<div class="card">
-  <!-- Pool System Type row at top -->
-  <div class="card-row" style="flex-direction:column;align-items:flex-start;gap:10px;padding-bottom:14px">
-    <span class="row-label" style="font-weight:700">Pool System Type
-      <small>Select before entering dimensions</small>
-    </span>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%">
-      <button class="pool-sys-btn active" id="psBtn_overflow" onclick="selectPoolSystem('overflow')">
-        <div class="psb-icon">♾️</div>
-        <div class="psb-name">Overflow Pool</div>
-        <div class="psb-desc">With surge / balance tank</div>
-      </button>
-      <button class="pool-sys-btn" id="psBtn_skimmer" onclick="selectPoolSystem('skimmer')">
-        <div class="psb-icon">🌊</div>
-        <div class="psb-name">Skimmer Pool</div>
-        <div class="psb-desc"></div>
-      </button>
-    </div>
-  </div>
-
-  <div class="card-row">
-    <span class="row-label">Pool Shape</span>
-    <div class="row-control">
-      <select class="ios-select" id="poolType" onchange="updatePoolCalc()">
-        <option value="rect">Rectangular</option>
-        <option value="oval">Oval / Kidney</option>
-        <option value="circular">Circular</option>
-        <option value="custom">Custom Area</option>
-      </select>
-    </div>
-  </div>
-  <div class="card-row" id="lengthField">
-    <span class="row-label">Length (L)</span>
-    <div class="row-control">
-      <input type="number" class="ios-input" id="poolL" value="10" min="1" step="0.1" oninput="updatePoolCalc()">
-      <span class="unit-label">m</span>
-    </div>
-  </div>
-  <div class="card-row" id="widthField">
-    <span class="row-label">Width (W)</span>
-    <div class="row-control">
-      <input type="number" class="ios-input" id="poolW" value="5" min="1" step="0.1" oninput="updatePoolCalc()">
-      <span class="unit-label">m</span>
-    </div>
-  </div>
-  <div class="card-row" id="customAreaField" style="display:none">
-    <span class="row-label">Pool Area (custom)</span>
-    <div class="row-control">
-      <input type="number" class="ios-input" id="customArea" value="50" min="1" step="0.5" oninput="updatePoolCalc()">
-      <span class="unit-label">m²</span>
-    </div>
-  </div>
-  <div class="card-row">
-    <span class="row-label">Shallow-End Depth (Ds)</span>
-    <div class="row-control">
-      <input type="number" class="ios-input" id="depthS" value="1.0" min="0.3" step="0.1" oninput="updatePoolCalc()">
-      <span class="unit-label">m</span>
-    </div>
-  </div>
-  <div class="card-row">
-    <span class="row-label">Deep-End Depth (Dd)</span>
-    <div class="row-control">
-      <input type="number" class="ios-input" id="depthD" value="2.0" min="0.5" step="0.1" oninput="updatePoolCalc()">
-      <span class="unit-label">m</span>
-    </div>
-  </div>
-  <div class="card-row">
-    <span class="row-label">Average Depth (AD)
-      <small>Auto: (Ds + Dd) / 2</small>
-    </span>
-    <div class="row-control">
-      <input type="number" class="ios-input readonly" id="depthAvg" value="1.5" step="0.01" readonly>
-      <span class="unit-label">m</span>
-    </div>
-  </div>
-
-  <!-- Overflow extra volumes — Balancing Tank + Additional Water Volume only -->
-  <div id="evOverflow" style="padding:10px 16px 14px;border-top:0.5px solid var(--sep);background:var(--fill3)">
-    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--label3);margin-bottom:10px">⊕ Additional Water Volumes — Overflow System</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-      <div>
-        <label style="font-size:11px;font-weight:700;color:var(--label3);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">Balancing Tank Volume</label>
-        <div style="display:flex;align-items:center;gap:6px">
-          <input type="number" class="ios-input" id="evBalance_of" value="0" min="0" step="0.1" oninput="updatePoolCalc()" style="width:90px">
-          <span class="unit-label">m³</span>
+    <!-- Pool Shape & Depth + System Type all in one card -->
+    <div class="card">
+      <!-- Pool System Type row at top -->
+      <div class="card-row" style="flex-direction:column;align-items:flex-start;gap:10px;padding-bottom:14px">
+        <span class="row-label" style="font-weight:700">Pool System Type
+          <small>Select before entering dimensions</small>
+        </span>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%">
+          <button class="pool-sys-btn active" id="psBtn_overflow" onclick="selectPoolSystem('overflow')">
+            <div class="psb-icon">♾️</div>
+            <div class="psb-name">Overflow Pool</div>
+            <div class="psb-desc">With surge / balance tank</div>
+          </button>
+          <button class="pool-sys-btn" id="psBtn_skimmer" onclick="selectPoolSystem('skimmer')">
+            <div class="psb-icon">🌊</div>
+            <div class="psb-name">Skimmer Pool</div>
+            <div class="psb-desc"></div>
+          </button>
         </div>
       </div>
-      <div>
-        <label style="font-size:11px;font-weight:700;color:var(--label3);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">Additional Water Volume</label>
-        <div style="display:flex;align-items:center;gap:6px">
-          <input type="number" class="ios-input" id="evExtra_of" value="0" min="0" step="0.1" oninput="updatePoolCalc()" style="width:90px">
-          <span class="unit-label">m³</span>
+
+      <div class="card-row">
+        <span class="row-label">Pool Shape</span>
+        <div class="row-control">
+          <select class="ios-select" id="poolType" onchange="updatePoolCalc()">
+            <option value="rect">Rectangular</option>
+            <option value="oval">Oval / Kidney</option>
+            <option value="circular">Circular</option>
+            <option value="custom">Custom Area</option>
+          </select>
         </div>
       </div>
-    </div>
-    <div style="font-size:12px;color:var(--label3);margin-top:8px">💡 Both volumes added to pool volume for total system water volume calculation</div>
-  </div>
-
-  <!-- Skimmer extra volumes — same fields but optional -->
-  <div id="evSkimmer" style="display:none;padding:10px 16px 14px;border-top:0.5px solid var(--sep);background:var(--fill3)">
-    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--label3);margin-bottom:10px">⊕ Additional Water Volume — Skimmer System <span style="color:var(--ios-blue);font-weight:600;text-transform:none;letter-spacing:0;font-size:11px">(Optional)</span></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-      <div>
-        <label style="font-size:11px;font-weight:700;color:var(--label3);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">Additional Water Volume</label>
-        <div style="display:flex;align-items:center;gap:6px">
-          <input type="number" class="ios-input" id="evExtra" value="0" min="0" step="0.1" oninput="updatePoolCalc()" style="width:90px">
-          <span class="unit-label">m³</span>
+      <div class="card-row" id="lengthField">
+        <span class="row-label">Length (L)</span>
+        <div class="row-control">
+          <input type="number" class="ios-input" id="poolL" value="10" min="1" step="0.1" oninput="updatePoolCalc()">
+          <span class="unit-label">m</span>
         </div>
       </div>
-      <!-- hidden balance field kept for JS compatibility -->
-      <input type="hidden" id="evBalance" value="0">
+      <div class="card-row" id="widthField">
+        <span class="row-label">Width (W)</span>
+        <div class="row-control">
+          <input type="number" class="ios-input" id="poolW" value="5" min="1" step="0.1" oninput="updatePoolCalc()">
+          <span class="unit-label">m</span>
+        </div>
+      </div>
+      <div class="card-row" id="customAreaField" style="display:none">
+        <span class="row-label">Pool Area (custom)</span>
+        <div class="row-control">
+          <input type="number" class="ios-input" id="customArea" value="50" min="1" step="0.5" oninput="updatePoolCalc()">
+          <span class="unit-label">m²</span>
+        </div>
+      </div>
+      <div class="card-row">
+        <span class="row-label">Shallow-End Depth (Ds)</span>
+        <div class="row-control">
+          <input type="number" class="ios-input" id="depthS" value="1.0" min="0.3" step="0.1" oninput="updatePoolCalc()">
+          <span class="unit-label">m</span>
+        </div>
+      </div>
+      <div class="card-row">
+        <span class="row-label">Deep-End Depth (Dd)</span>
+        <div class="row-control">
+          <input type="number" class="ios-input" id="depthD" value="2.0" min="0.5" step="0.1" oninput="updatePoolCalc()">
+          <span class="unit-label">m</span>
+        </div>
+      </div>
+      <div class="card-row">
+        <span class="row-label">Average Depth (AD)
+          <small>Auto: (Ds + Dd) / 2</small>
+        </span>
+        <div class="row-control">
+          <input type="number" class="ios-input readonly" id="depthAvg" value="1.5" step="0.01" readonly>
+          <span class="unit-label">m</span>
+        </div>
+      </div>
+
+      <!-- Overflow extra volumes — Balancing Tank + Additional Water Volume only -->
+      <div id="evOverflow" style="padding:10px 16px 14px;border-top:0.5px solid var(--sep);background:var(--fill3)">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--label3);margin-bottom:10px">⊕ Additional Water Volumes — Overflow System</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div>
+            <label style="font-size:11px;font-weight:700;color:var(--label3);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">Balancing Tank Volume</label>
+            <div style="display:flex;align-items:center;gap:6px">
+              <input type="number" class="ios-input" id="evBalance_of" value="0" min="0" step="0.1" oninput="updatePoolCalc()" style="width:90px">
+              <span class="unit-label">m³</span>
+            </div>
+          </div>
+          <div>
+            <label style="font-size:11px;font-weight:700;color:var(--label3);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">Additional Water Volume</label>
+            <div style="display:flex;align-items:center;gap:6px">
+              <input type="number" class="ios-input" id="evExtra_of" value="0" min="0" step="0.1" oninput="updatePoolCalc()" style="width:90px">
+              <span class="unit-label">m³</span>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--label3);margin-top:8px">💡 Both volumes added to pool volume for total system water volume calculation</div>
+      </div>
+
+      <!-- Skimmer extra volumes — same fields but optional -->
+      <div id="evSkimmer" style="display:none;padding:10px 16px 14px;border-top:0.5px solid var(--sep);background:var(--fill3)">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--label3);margin-bottom:10px">⊕ Additional Water Volume — Skimmer System <span style="color:var(--ios-blue);font-weight:600;text-transform:none;letter-spacing:0;font-size:11px">(Optional)</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div>
+            <label style="font-size:11px;font-weight:700;color:var(--label3);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">Additional Water Volume</label>
+            <div style="display:flex;align-items:center;gap:6px">
+              <input type="number" class="ios-input" id="evExtra" value="0" min="0" step="0.1" oninput="updatePoolCalc()" style="width:90px">
+              <span class="unit-label">m³</span>
+            </div>
+          </div>
+          <!-- hidden balance field kept for JS compatibility -->
+          <input type="hidden" id="evBalance" value="0">
+        </div>
+        <div style="font-size:12px;color:var(--label3);margin-top:8px">💡 Optional — added to pool volume for total system water volume</div>
+      </div>
     </div>
-    <div style="font-size:12px;color:var(--label3);margin-top:8px">💡 Optional — added to pool volume for total system water volume</div>
-  </div>
-</div>
 
-<!-- ③ Computed Values — clear Auto / Manual -->
-<div class="card">
-  <div style="padding:12px 16px 6px; display:flex; align-items:center; justify-content:space-between">
-    <span style="font-size:11px;font-weight:700;color:var(--label2);text-transform:uppercase;letter-spacing:0.5px">Computed Values</span>
-    <span style="font-size:11px;color:var(--label3)">Tap MANUAL to override</span>
-  </div>
-  <div class="computed-row">
-    <!-- Surface Area -->
-    <div class="computed-box light">
-      <div class="cb-title">📐 Surface Area (A)</div>
-      <div class="am-strip">
-        <button class="am-btn am-auto-active" id="areaBtnAuto"   onclick="setAreaMode('auto')">🔒 AUTO</button>
-        <button class="am-btn"                id="areaBtnManual" onclick="setAreaMode('manual')">✏️ MANUAL</button>
+    <!-- ③ Computed Values — clear Auto / Manual -->
+    <div class="card">
+      <div style="padding:12px 16px 6px; display:flex; align-items:center; justify-content:space-between">
+        <span style="font-size:11px;font-weight:700;color:var(--label2);text-transform:uppercase;letter-spacing:0.5px">Computed Values</span>
+        <span style="font-size:11px;color:var(--label3)">Tap MANUAL to override</span>
       </div>
-      <!-- AUTO display -->
-      <div id="areaAutoDisp">
-        <div class="cb-val" id="areaAutoVal">50.00</div>
-        <div class="cb-unit">m²</div>
-        <div class="cb-note">Calculated from shape</div>
+      <div class="computed-row">
+        <!-- Surface Area -->
+        <div class="computed-box light">
+          <div class="cb-title">📐 Surface Area (A)</div>
+          <div class="am-strip">
+            <button class="am-btn am-auto-active" id="areaBtnAuto"   onclick="setAreaMode('auto')">🔒 AUTO</button>
+            <button class="am-btn"                id="areaBtnManual" onclick="setAreaMode('manual')">✏️ MANUAL</button>
+          </div>
+          <!-- AUTO display -->
+          <div id="areaAutoDisp">
+            <div class="cb-val" id="areaAutoVal">50.00</div>
+            <div class="cb-unit">m²</div>
+            <div class="cb-note">Calculated from shape</div>
+          </div>
+          <!-- MANUAL input -->
+          <div class="cb-manual-wrap" id="areaManualWrap">
+            <input type="number" class="cb-manual-inp" id="areaManual" step="0.1" min="1" placeholder="Enter m²" oninput="onManualArea()">
+            <div class="cb-unit">m²</div>
+            <div class="cb-note override">⚠️ Manual override active</div>
+          </div>
+        </div>
+
+        <!-- Pool Volume / Total System Volume -->
+        <div class="computed-box dark">
+          <div class="cb-title">💧 Total System Volume</div>
+          <div class="am-strip dark-strip">
+            <button class="am-btn am-auto-active" id="volBtnAuto"   onclick="setVolMode('auto')"   style="color:white">🔒 AUTO</button>
+            <button class="am-btn"                id="volBtnManual" onclick="setVolMode('manual')" style="color:rgba(255,255,255,0.45)">✏️ MANUAL</button>
+          </div>
+          <!-- AUTO display -->
+          <div id="volAutoDisp">
+            <div class="cb-val" id="volAutoVal" style="color:white">75.00</div>
+            <div class="cb-unit">m³</div>
+            <div class="cb-note" id="volAutoNote">Pool + tanks volume</div>
+          </div>
+          <!-- MANUAL input -->
+          <div class="cb-manual-wrap" id="volManualWrap">
+            <input type="number" class="cb-manual-inp" id="volManual" step="0.1" min="1" placeholder="Enter m³" oninput="onManualVol()">
+            <div class="cb-unit" style="color:rgba(255,255,255,0.4)">m³</div>
+            <div class="cb-note override">⚠️ Manual override active</div>
+          </div>
+        </div>
       </div>
-      <!-- MANUAL input -->
-      <div class="cb-manual-wrap" id="areaManualWrap">
-        <input type="number" class="cb-manual-inp" id="areaManual" step="0.1" min="1" placeholder="Enter m²" oninput="onManualArea()">
-        <div class="cb-unit">m²</div>
-        <div class="cb-note override">⚠️ Manual override active</div>
+
+      <!-- Total System Volume Breakdown -->
+      <div class="vol-breakdown" id="volBreakdownBox">
+        <div class="vb-title">💧 Total System Water Volume</div>
+        <div class="vb-grid" id="vbGrid"><!-- populated by JS --></div>
       </div>
     </div>
-
-    <!-- Pool Volume / Total System Volume -->
-    <div class="computed-box dark">
-      <div class="cb-title">💧 Total System Volume</div>
-      <div class="am-strip dark-strip">
-        <button class="am-btn am-auto-active" id="volBtnAuto"   onclick="setVolMode('auto')"   style="color:white">🔒 AUTO</button>
-        <button class="am-btn"                id="volBtnManual" onclick="setVolMode('manual')" style="color:rgba(255,255,255,0.45)">✏️ MANUAL</button>
-      </div>
-      <!-- AUTO display -->
-      <div id="volAutoDisp">
-        <div class="cb-val" id="volAutoVal" style="color:white">75.00</div>
-        <div class="cb-unit">m³</div>
-        <div class="cb-note" id="volAutoNote">Pool + tanks volume</div>
-      </div>
-      <!-- MANUAL input -->
-      <div class="cb-manual-wrap" id="volManualWrap">
-        <input type="number" class="cb-manual-inp" id="volManual" step="0.1" min="1" placeholder="Enter m³" oninput="onManualVol()">
-        <div class="cb-unit" style="color:rgba(255,255,255,0.4)">m³</div>
-        <div class="cb-note override">⚠️ Manual override active</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Total System Volume Breakdown -->
-  <div class="vol-breakdown" id="volBreakdownBox">
-    <div class="vb-title">💧 Total System Water Volume</div>
-    <div class="vb-grid" id="vbGrid"><!-- populated by JS --></div>
-  </div>
-</div>
-```
-
   </div>
 
   <!-- ── TEMPERATURES ── -->
-
   <div id="secTemps">
     <div class="section-header">
       <div class="section-icon icon-orange">🌡️</div>
       <h2>Temperature Settings</h2>
     </div>
 
-```
-<div class="card">
-  <div style="padding:12px 16px 8px">
-    <p style="font-size:13px;color:var(--label2);line-height:1.5;">Enter temperature data for <strong>Summer</strong> and <strong>Winter</strong> conditions. ΔT values are auto-calculated.</p>
-  </div>
-  <div class="temp-table-wrap">
-    <table class="temp-table">
-      <thead>
-        <tr>
-          <th>Parameter</th>
-          <th>Sym</th>
-          <th><span class="badge badge-summer">Summer</span></th>
-          <th><span class="badge badge-winter">Winter</span></th>
-          <th>Unit</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Initial Water Temp</td>
-          <td><strong>T1</strong></td>
-          <td><input type="number" class="ios-input" id="T1s" value="35" min="0" max="45" oninput="calcDeltas()"></td>
-          <td><input type="number" class="ios-input" id="T1w" value="15" min="0" max="45" oninput="calcDeltas()"></td>
-          <td>°C</td>
-        </tr>
-        <tr>
-          <td>Desired Pool Temp</td>
-          <td><strong>T2</strong></td>
-          <td><input type="number" class="ios-input" id="T2s" value="28" min="0" max="45" oninput="calcDeltas()"></td>
-          <td><input type="number" class="ios-input" id="T2w" value="28" min="0" max="45" oninput="calcDeltas()"></td>
-          <td>°C</td>
-        </tr>
-        <tr>
-          <td>Ambient Air Temp</td>
-          <td><strong>T3</strong></td>
-          <td><input type="number" class="ios-input" id="T3s" value="46" min="-10" max="60" oninput="calcDeltas()"></td>
-          <td><input type="number" class="ios-input" id="T3w" value="15" min="-10" max="60" oninput="calcDeltas()"></td>
-          <td>°C</td>
-        </tr>
-        <tr class="computed">
-          <td>ΔT1 = T2 − T1 <span class="badge badge-auto">Auto</span></td>
-          <td><strong>ΔT1</strong></td>
-          <td id="dT1s_disp" style="font-size:17px;font-weight:700;color:#FF6B35">0</td>
-          <td id="dT1w_disp" style="font-size:17px;font-weight:700;color:var(--ios-blue)">10</td>
-          <td>K</td>
-        </tr>
-        <tr class="computed">
-          <td>ΔT2 = T1 − T3 <span class="badge badge-auto">Auto</span></td>
-          <td><strong>ΔT2</strong></td>
-          <td id="dT2s_disp" style="font-size:17px;font-weight:700;color:#FF6B35">-18</td>
-          <td id="dT2w_disp" style="font-size:17px;font-weight:700;color:var(--ios-blue)">3</td>
-          <td>K</td>
-        </tr>
-        <tr class="computed">
-          <td>ΔT3 = |T2 − T3| <span class="badge badge-auto">Auto</span></td>
-          <td><strong>ΔT3</strong></td>
-          <td id="dT3s_disp" style="font-size:17px;font-weight:700;color:#FF6B35">18</td>
-          <td id="dT3w_disp" style="font-size:17px;font-weight:700;color:var(--ios-blue)">13</td>
-          <td>K</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-<div class="card">
-  <div class="card-row">
-    <span class="row-label">Heat-up / Cool-down Period (θ1)</span>
-    <div class="row-control">
-      <input type="number" class="ios-input" id="theta1" value="48" min="1">
-      <span class="unit-label">hrs</span>
+    <div class="card">
+      <div style="padding:12px 16px 8px">
+        <p style="font-size:13px;color:var(--label2);line-height:1.5;">Enter temperature data for <strong>Summer</strong> and <strong>Winter</strong> conditions. ΔT values are auto-calculated.</p>
+      </div>
+      <div class="temp-table-wrap">
+        <table class="temp-table">
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Sym</th>
+              <th><span class="badge badge-summer">Summer</span></th>
+              <th><span class="badge badge-winter">Winter</span></th>
+              <th>Unit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Initial Water Temp</td>
+              <td><strong>T1</strong></td>
+              <td><input type="number" class="ios-input" id="T1s" value="35" min="0" max="45" oninput="calcDeltas()"></td>
+              <td><input type="number" class="ios-input" id="T1w" value="15" min="0" max="45" oninput="calcDeltas()"></td>
+              <td>°C</td>
+            </tr>
+            <tr>
+              <td>Desired Pool Temp</td>
+              <td><strong>T2</strong></td>
+              <td><input type="number" class="ios-input" id="T2s" value="28" min="0" max="45" oninput="calcDeltas()"></td>
+              <td><input type="number" class="ios-input" id="T2w" value="28" min="0" max="45" oninput="calcDeltas()"></td>
+              <td>°C</td>
+            </tr>
+            <tr>
+              <td>Ambient Air Temp</td>
+              <td><strong>T3</strong></td>
+              <td><input type="number" class="ios-input" id="T3s" value="46" min="-10" max="60" oninput="calcDeltas()"></td>
+              <td><input type="number" class="ios-input" id="T3w" value="15" min="-10" max="60" oninput="calcDeltas()"></td>
+              <td>°C</td>
+            </tr>
+            <tr class="computed">
+              <td>ΔT1 = T2 − T1 <span class="badge badge-auto">Auto</span></td>
+              <td><strong>ΔT1</strong></td>
+              <td id="dT1s_disp" style="font-size:17px;font-weight:700;color:#FF6B35">0</td>
+              <td id="dT1w_disp" style="font-size:17px;font-weight:700;color:var(--ios-blue)">10</td>
+              <td>K</td>
+            </tr>
+            <tr class="computed">
+              <td>ΔT2 = T1 − T3 <span class="badge badge-auto">Auto</span></td>
+              <td><strong>ΔT2</strong></td>
+              <td id="dT2s_disp" style="font-size:17px;font-weight:700;color:#FF6B35">-18</td>
+              <td id="dT2w_disp" style="font-size:17px;font-weight:700;color:var(--ios-blue)">3</td>
+              <td>K</td>
+            </tr>
+            <tr class="computed">
+              <td>ΔT3 = |T2 − T3| <span class="badge badge-auto">Auto</span></td>
+              <td><strong>ΔT3</strong></td>
+              <td id="dT3s_disp" style="font-size:17px;font-weight:700;color:#FF6B35">18</td>
+              <td id="dT3w_disp" style="font-size:17px;font-weight:700;color:var(--ios-blue)">13</td>
+              <td>K</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
-  </div>
-  <div class="card-row">
-    <span class="row-label">Daily Running Hours (θ2)</span>
-    <div class="row-control">
-      <input type="number" class="ios-input" id="theta2" value="16" min="8" max="24">
-      <span class="unit-label">hrs</span>
-    </div>
-  </div>
-</div>
-```
 
+    <div class="card">
+      <div class="card-row">
+        <span class="row-label">Heat-up / Cool-down Period (θ1)</span>
+        <div class="row-control">
+          <input type="number" class="ios-input" id="theta1" value="48" min="1">
+          <span class="unit-label">hrs</span>
+        </div>
+      </div>
+      <div class="card-row">
+        <span class="row-label">Daily Running Hours (θ2)</span>
+        <div class="row-control">
+          <input type="number" class="ios-input" id="theta2" value="16" min="8" max="24">
+          <span class="unit-label">hrs</span>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- ── WIND VELOCITY ── -->
-
   <div id="secWind">
     <div class="section-header">
       <div class="section-icon icon-teal">💨</div>
       <h2>Wind & Multiplier Factors</h2>
     </div>
 
-```
-<div class="card">
-  <div class="card-row">
-    <span class="row-label">Wind Speed at Site</span>
-    <div class="row-control">
-      <select class="ios-select" id="windSpeed" onchange="updateWindFactors()">
-        <option value="5">Less than 5 km/h</option>
-        <option value="10">5–8 km/h (Light)</option>
-        <option value="16" selected>8–16 km/h (Moderate)</option>
-        <option value="20">≥ 16 km/h (Strong)</option>
-      </select>
+    <div class="card">
+      <div class="card-row">
+        <span class="row-label">Wind Speed at Site</span>
+        <div class="row-control">
+          <select class="ios-select" id="windSpeed" onchange="updateWindFactors()">
+            <option value="5">Less than 5 km/h</option>
+            <option value="10">5–8 km/h (Light)</option>
+            <option value="16" selected>8–16 km/h (Moderate)</option>
+            <option value="20">≥ 16 km/h (Strong)</option>
+          </select>
+        </div>
+      </div>
+      <div style="overflow-x:auto;padding:0 16px 12px">
+        <table class="wind-table">
+          <thead>
+            <tr>
+              <th>Wind (km/h)</th>
+              <th>w (Heat)</th>
+              <th>w (Cool)</th>
+              <th>w (Evap)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="wrow_5" onclick="selectWind(5)"><td>&lt; 5</td><td>1.0</td><td>1.0</td><td>1.0</td></tr>
+            <tr id="wrow_10" onclick="selectWind(10)"><td>5 – 8</td><td>1.25</td><td>1.25</td><td>1.25</td></tr>
+            <tr id="wrow_16" class="selected-wind" onclick="selectWind(16)"><td>8 – 16</td><td>1.25</td><td>1.25</td><td>1.25</td></tr>
+            <tr id="wrow_20" onclick="selectWind(20)"><td>≥ 16</td><td>2.0</td><td>2.0</td><td>2.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="factor-row">
+        <div class="factor-chip">
+          <div class="lbl">w (Heat)</div>
+          <div class="val heat-val" id="wHeatDisp">1.25</div>
+        </div>
+        <div class="factor-chip">
+          <div class="lbl">w (Cool)</div>
+          <div class="val cool-val" id="wCoolDisp">1.25</div>
+        </div>
+        <div class="factor-chip">
+          <div class="lbl">w (Evap)</div>
+          <div class="val green-val" id="wEvapDisp">1.25</div>
+        </div>
+      </div>
+      <div class="card-row">
+        <span class="row-label">Pool Enclosure</span>
+        <div class="row-control">
+          <select class="ios-select" id="enclosure" onchange="applyEnclosureDefaults()">
+            <option value="1.2">Outdoor — Windy / Exposed</option>
+            <option value="1.0" selected>Outdoor — No Cover</option>
+            <option value="0.75">Outdoor — Pool Cover</option>
+            <option value="0.5">Semi-enclosed</option>
+            <option value="0.35">Fully Indoor</option>
+          </select>
+        </div>
+      </div>
+      <div class="card-row">
+        <span class="row-label">Pool Location</span>
+        <div class="row-control">
+          <select class="ios-select" id="poolLocation" onchange="applyEnclosureDefaults()">
+            <option value="outdoor">Outdoor</option>
+            <option value="indoor">Indoor</option>
+          </select>
+        </div>
+      </div>
+      <!-- Auto-set hint -->
+      <div id="enclosureHint" style="padding:8px 16px 12px;font-size:12px;color:var(--ios-blue);display:none">
+        💡 <span id="enclosureHintText"></span>
+      </div>
+        </div>
+      </div>
     </div>
-  </div>
-  <div style="overflow-x:auto;padding:0 16px 12px">
-    <table class="wind-table">
-      <thead>
-        <tr>
-          <th>Wind (km/h)</th>
-          <th>w (Heat)</th>
-          <th>w (Cool)</th>
-          <th>w (Evap)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr id="wrow_5" onclick="selectWind(5)"><td>&lt; 5</td><td>1.0</td><td>1.0</td><td>1.0</td></tr>
-        <tr id="wrow_10" onclick="selectWind(10)"><td>5 – 8</td><td>1.25</td><td>1.25</td><td>1.25</td></tr>
-        <tr id="wrow_16" class="selected-wind" onclick="selectWind(16)"><td>8 – 16</td><td>1.25</td><td>1.25</td><td>1.25</td></tr>
-        <tr id="wrow_20" onclick="selectWind(20)"><td>≥ 16</td><td>2.0</td><td>2.0</td><td>2.0</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="factor-row">
-    <div class="factor-chip">
-      <div class="lbl">w (Heat)</div>
-      <div class="val heat-val" id="wHeatDisp">1.25</div>
-    </div>
-    <div class="factor-chip">
-      <div class="lbl">w (Cool)</div>
-      <div class="val cool-val" id="wCoolDisp">1.25</div>
-    </div>
-    <div class="factor-chip">
-      <div class="lbl">w (Evap)</div>
-      <div class="val green-val" id="wEvapDisp">1.25</div>
-    </div>
-  </div>
-  <div class="card-row">
-    <span class="row-label">Pool Enclosure</span>
-    <div class="row-control">
-      <select class="ios-select" id="enclosure" onchange="applyEnclosureDefaults()">
-        <option value="1.2">Outdoor — Windy / Exposed</option>
-        <option value="1.0" selected>Outdoor — No Cover</option>
-        <option value="0.75">Outdoor — Pool Cover</option>
-        <option value="0.5">Semi-enclosed</option>
-        <option value="0.35">Fully Indoor</option>
-      </select>
-    </div>
-  </div>
-  <div class="card-row">
-    <span class="row-label">Pool Location</span>
-    <div class="row-control">
-      <select class="ios-select" id="poolLocation" onchange="applyEnclosureDefaults()">
-        <option value="outdoor">Outdoor</option>
-        <option value="indoor">Indoor</option>
-      </select>
-    </div>
-  </div>
-  <!-- Auto-set hint -->
-  <div id="enclosureHint" style="padding:8px 16px 12px;font-size:12px;color:var(--ios-blue);display:none">
-    💡 <span id="enclosureHintText"></span>
-  </div>
-    </div>
-  </div>
-</div>
-```
-
   </div>
 
   <!-- ── SOLAR HEAT GAIN ── -->
-
   <div id="secSolar">
     <div class="section-header">
       <div class="section-icon icon-yellow">☀️</div>
       <h2>Solar Heat Gain</h2>
     </div>
 
-```
-<div class="card">
-  <div class="card-row">
-    <span class="row-label">Include Solar Heat Gain
-      <small>Recommended for outdoor UAE/ME pools</small>
-    </span>
-    <div class="row-control">
-      <input type="checkbox" class="ios-toggle" id="solarCheck" checked onclick="toggleSolar()">
-    </div>
-  </div>
-</div>
-
-<div class="solar-inputs" id="solarInputs">
-  <div class="solar-box">
-    <div class="solar-2col">
-      <div class="solar-field">
-        <label>Solar Irradiance</label>
-        <div style="display:flex;align-items:center;gap:6px">
-          <input type="number" class="ios-input" id="solarIrr" value="866.56" step="0.01" style="width:120px" oninput="updateSolarCalc()">
-          <span class="unit-label">W/m²</span>
-        </div>
-      </div>
-      <div class="solar-field">
-        <label>Sunny Hours/Day</label>
-        <div style="display:flex;align-items:center;gap:6px">
-          <input type="number" class="ios-input" id="solarHrs" value="6.4" step="0.1" min="1" max="16" style="width:100px" oninput="updateSolarCalc()">
-          <span class="unit-label">hr</span>
+    <div class="card">
+      <div class="card-row">
+        <span class="row-label">Include Solar Heat Gain
+          <small>Recommended for outdoor UAE/ME pools</small>
+        </span>
+        <div class="row-control">
+          <input type="checkbox" class="ios-toggle" id="solarCheck" checked onclick="toggleSolar()">
         </div>
       </div>
     </div>
-    <div class="solar-calc-note">
-      Solar Gain = Area × Irradiance × Sunny Hrs = <strong id="solarCalcShow">—</strong> kWh/day → <strong id="solarKWShow">—</strong> kW continuous
-    </div>
-  </div>
-</div>
-```
 
+    <div class="solar-inputs" id="solarInputs">
+      <div class="solar-box">
+        <div class="solar-2col">
+          <div class="solar-field">
+            <label>Solar Irradiance</label>
+            <div style="display:flex;align-items:center;gap:6px">
+              <input type="number" class="ios-input" id="solarIrr" value="866.56" step="0.01" style="width:120px" oninput="updateSolarCalc()">
+              <span class="unit-label">W/m²</span>
+            </div>
+          </div>
+          <div class="solar-field">
+            <label>Sunny Hours/Day</label>
+            <div style="display:flex;align-items:center;gap:6px">
+              <input type="number" class="ios-input" id="solarHrs" value="6.4" step="0.1" min="1" max="16" style="width:100px" oninput="updateSolarCalc()">
+              <span class="unit-label">hr</span>
+            </div>
+          </div>
+        </div>
+        <div class="solar-calc-note">
+          Solar Gain = Area × Irradiance × Sunny Hrs = <strong id="solarCalcShow">—</strong> kWh/day → <strong id="solarKWShow">—</strong> kW continuous
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- ── CALCULATE BUTTON ── -->
-
   <button class="calc-btn" id="calcBtn" onclick="runCalculation()">
     ⚡ Calculate Heat & Cool Requirements
   </button>
 
   <!-- ── RESULTS ── -->
-
   <div class="results-section" id="resultsSection">
 
-```
-<div id="secResults">
-  <div class="section-header">
-    <div class="section-icon icon-green">✓</div>
-    <h2>Calculation Results</h2>
-  </div>
+    <div id="secResults">
+      <div class="section-header">
+        <div class="section-icon icon-green">✓</div>
+        <h2>Calculation Results</h2>
+      </div>
 
-  <!-- Volume / Area summary chips -->
-  <div class="summary-grid" style="margin-bottom:12px">
-    <div class="summary-chip">
-      <div class="slbl">Pool Volume</div>
-      <div class="sval" id="sum_vol">—</div>
-      <div style="font-size:11px;color:var(--label3)">m³</div>
-    </div>
-    <div class="summary-chip">
-      <div class="slbl">Total System Vol.</div>
-      <div class="sval" id="sum_totalvol">—</div>
-      <div style="font-size:11px;color:var(--label3)">m³</div>
-    </div>
-    <div class="summary-chip">
-      <div class="slbl">Surface Area</div>
-      <div class="sval" id="sum_area">—</div>
-      <div style="font-size:11px;color:var(--label3)">m²</div>
-    </div>
-  </div>
-
-  <!-- ★ SIDE-BY-SIDE Summer / Winter ★ -->
-  <div class="results-cols">
-
-    <!-- SUMMER COLUMN -->
-    <div class="season-col summer">
-      <div class="season-col-header summer">☀ Summer Conditions</div>
-
-      <!-- Heating -->
-      <div class="scol-block">
-        <div class="scol-title">🔥 Heating</div>
-        <div class="scol-row">
-          <span class="scol-lbl">Initial Heating (q1)</span>
-          <span class="scol-val" style="color:#FF6B35" id="s_q1h">—</span>
+      <!-- Volume / Area summary chips -->
+      <div class="summary-grid" style="margin-bottom:12px">
+        <div class="summary-chip">
+          <div class="slbl">Pool Volume</div>
+          <div class="sval" id="sum_vol">—</div>
+          <div style="font-size:11px;color:var(--label3)">m³</div>
         </div>
-        <div class="scol-row">
-          <span class="scol-lbl">Daily Heat Loss (q2)</span>
-          <span class="scol-val" style="color:#FF6B35" id="s_q2h">—</span>
+        <div class="summary-chip">
+          <div class="slbl">Total System Vol.</div>
+          <div class="sval" id="sum_totalvol">—</div>
+          <div style="font-size:11px;color:var(--label3)">m³</div>
         </div>
-        <div class="scol-row total-row">
-          <span class="scol-lbl">Total Heating Load</span>
-          <span class="scol-val" style="color:#FF6B35" id="s_qhTotal">—</span>
-        </div>
-        <div class="scol-hero heat-hero">
-          <div class="sh-lbl">Required Heating</div>
-          <div class="sh-num" id="s_heatRequired">—</div>
-          <div class="sh-sub">kW</div>
+        <div class="summary-chip">
+          <div class="slbl">Surface Area</div>
+          <div class="sval" id="sum_area">—</div>
+          <div style="font-size:11px;color:var(--label3)">m²</div>
         </div>
       </div>
 
-      <!-- Cooling -->
-      <div class="scol-block">
-        <div class="scol-title">❄️ Cooling</div>
-        <div class="scol-row">
-          <span class="scol-lbl">Initial Cooling (q1)</span>
-          <span class="scol-val" style="color:var(--ios-blue)" id="s_q1c">—</span>
-        </div>
-        <div class="scol-row">
-          <span class="scol-lbl">Solar Gain (Q☀)</span>
-          <span class="scol-val" style="color:var(--ios-blue)" id="s_qsolar">—</span>
-        </div>
-        <div class="scol-row total-row">
-          <span class="scol-lbl">Total Cooling Load</span>
-          <span class="scol-val" style="color:var(--ios-blue)" id="s_qcTotal">—</span>
-        </div>
-        <div class="scol-hero cool-hero">
-          <div class="sh-lbl">Required Cooling</div>
-          <div class="sh-num" id="s_coolRequired">—</div>
-          <div class="sh-sub">kW</div>
-        </div>
-      </div>
-    </div>
+      <!-- ★ SIDE-BY-SIDE Summer / Winter ★ -->
+      <div class="results-cols">
 
-    <!-- WINTER COLUMN -->
-    <div class="season-col winter">
-      <div class="season-col-header winter">❄ Winter Conditions</div>
+        <!-- SUMMER COLUMN -->
+        <div class="season-col summer">
+          <div class="season-col-header summer">☀ Summer Conditions</div>
 
-      <!-- Heating -->
-      <div class="scol-block">
-        <div class="scol-title">🔥 Heating</div>
-        <div class="scol-row">
-          <span class="scol-lbl">Initial Heating (q1)</span>
-          <span class="scol-val" style="color:#FF6B35" id="w_q1h">—</span>
-        </div>
-        <div class="scol-row">
-          <span class="scol-lbl">Daily Heat Loss (q2)</span>
-          <span class="scol-val" style="color:#FF6B35" id="w_q2h">—</span>
-        </div>
-        <div class="scol-row total-row">
-          <span class="scol-lbl">Total Heating Load</span>
-          <span class="scol-val" style="color:#FF6B35" id="w_qhTotal">—</span>
-        </div>
-        <div class="scol-hero heat-hero">
-          <div class="sh-lbl">Required Heating</div>
-          <div class="sh-num" id="w_heatRequired">—</div>
-          <div class="sh-sub">kW</div>
-        </div>
-      </div>
-
-      <!-- Cooling -->
-      <div class="scol-block">
-        <div class="scol-title">❄️ Cooling</div>
-        <div class="scol-row">
-          <span class="scol-lbl">Initial Cooling (q1)</span>
-          <span class="scol-val" style="color:var(--ios-green)" id="w_q1c">—</span>
-        </div>
-        <div class="scol-row">
-          <span class="scol-lbl">Solar Gain (Q☀)</span>
-          <span class="scol-val" style="color:var(--ios-green)" id="w_qsolar">—</span>
-        </div>
-        <div class="scol-row total-row">
-          <span class="scol-lbl">Total Cooling Load</span>
-          <span class="scol-val" style="color:var(--ios-green)" id="w_qcTotal">—</span>
-        </div>
-        <div class="scol-hero cool-hero">
-          <div class="sh-lbl">Required Cooling</div>
-          <div class="sh-num" id="w_coolRequired">—</div>
-          <div class="sh-sub">kW</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Governing load summary (used for unit selection) -->
-  <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--label3);margin-bottom:8px">⚡ Governing Design Load (Max of Summer / Winter)</div>
-  <div class="governing-row">
-    <div class="governing-chip heat gc-heat">
-      <div class="gc-lbl">🔥 Design Heating Load</div>
-      <div class="gc-val" id="gov_heat">—</div>
-      <div class="gc-sub" id="gov_heat_sub">kW</div>
-    </div>
-    <div class="governing-chip cool gc-cool">
-      <div class="gc-lbl">❄ Design Cooling Load</div>
-      <div class="gc-val" id="gov_cool">—</div>
-      <div class="gc-sub" id="gov_cool_sub">kW</div>
-    </div>
-  </div>
-</div>
-
-<!-- ── UNIT SELECTION ── -->
-<div id="secUnits">
-  <div class="section-header">
-    <div class="section-icon icon-purple">🏷</div>
-    <h2>Unit Selection</h2>
-  </div>
-
-  <div class="card">
-    <div class="mode-toggle">
-      <button class="mode-btn active" id="modeBtn_brand" onclick="setSelectionMode('brand')">🏷 Brand Catalogue</button>
-      <button class="mode-btn" id="modeBtn_manual" onclick="setSelectionMode('manual')">✏️ Enter Manually</button>
-    </div>
-
-    <!-- Brand panel -->
-    <div id="panel_brand">
-      <div style="padding:4px 16px 8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--label3)">Step A — Choose Brand</div>
-      <div class="brand-grid" id="brandBtns"></div>
-
-      <div style="padding:4px 16px 8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--label3)">Step B — Number of Units</div>
-      <div class="qty-row">
-        <button class="qty-btn active" id="qtyBtn_1" onclick="setUnitQty(1)">1</button>
-        <button class="qty-btn" id="qtyBtn_2" onclick="setUnitQty(2)">2</button>
-        <button class="qty-btn" id="qtyBtn_3" onclick="setUnitQty(3)">3</button>
-        <button class="qty-btn" id="qtyBtn_4" onclick="setUnitQty(4)">4</button>
-      </div>
-      <div style="padding:0 16px 8px;font-size:12px;color:var(--label3)">💡 Load is split equally across units</div>
-
-      <div id="matchedModelsArea" style="display:none">
-        <div style="padding:4px 16px 8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--label3)">Step C — Matched Models</div>
-        <div id="matchedModelsGrid"></div>
-      </div>
-    </div>
-
-    <!-- Manual panel -->
-    <div id="panel_manual" style="display:none">
-      <div class="manual-card">
-        <h4>🔁 Reversible Heat Pump — Heater & Chiller</h4>
-        <div class="manual-row">
-          <div class="manual-field">
-            <label>Brand / Manufacturer</label>
-            <input type="text" class="ios-input full" id="heaterBrand" placeholder="e.g. AQUA, Fluidra">
-          </div>
-          <div class="manual-field">
-            <label>Model Code</label>
-            <input type="text" class="ios-input full" id="heaterModel" placeholder="e.g. PH2-02650-60HZ">
-          </div>
-        </div>
-        <input type="hidden" id="chillerBrand">
-        <input type="hidden" id="chillerModel">
-        <input type="hidden" id="comboCheck">
-        <input type="hidden" id="comboBrand">
-        <input type="hidden" id="comboModel">
-        <input type="hidden" id="comboQty" value="1">
-        <div class="manual-row" style="margin-top:10px">
-          <div class="manual-field">
-            <label>🔥 Heating Capacity</label>
-            <div style="display:flex;align-items:center;gap:6px">
-              <input type="number" class="ios-input" id="heaterKW" placeholder="e.g. 23.1" step="0.01" style="width:110px">
-              <span class="unit-label">kW</span>
+          <!-- Heating -->
+          <div class="scol-block">
+            <div class="scol-title">🔥 Heating</div>
+            <div class="scol-row">
+              <span class="scol-lbl">Initial Heating (q1)</span>
+              <span class="scol-val" style="color:#FF6B35" id="s_q1h">—</span>
             </div>
-            <div class="cap-installed heat">
-              <div class="ci-lbl">Total Installed Heating</div>
-              <div class="ci-val heat-val" id="heaterTotalKW">— kW</div>
-              <div class="ci-status" id="heaterSufficiency"></div>
+            <div class="scol-row">
+              <span class="scol-lbl">Daily Heat Loss (q2)</span>
+              <span class="scol-val" style="color:#FF6B35" id="s_q2h">—</span>
+            </div>
+            <div class="scol-row total-row">
+              <span class="scol-lbl">Total Heating Load</span>
+              <span class="scol-val" style="color:#FF6B35" id="s_qhTotal">—</span>
+            </div>
+            <div class="scol-hero heat-hero">
+              <div class="sh-lbl">Required Heating</div>
+              <div class="sh-num" id="s_heatRequired">—</div>
+              <div class="sh-sub">kW</div>
             </div>
           </div>
-          <div class="manual-field">
-            <label>❄️ Cooling Capacity</label>
-            <div style="display:flex;align-items:center;gap:6px">
-              <input type="number" class="ios-input" id="chillerKW" placeholder="e.g. 17.0" step="0.01" style="width:110px">
-              <span class="unit-label">kW</span>
+
+          <!-- Cooling -->
+          <div class="scol-block">
+            <div class="scol-title">❄️ Cooling</div>
+            <div class="scol-row">
+              <span class="scol-lbl">Initial Cooling (q1)</span>
+              <span class="scol-val" style="color:var(--ios-blue)" id="s_q1c">—</span>
             </div>
-            <div class="cap-installed cool">
-              <div class="ci-lbl">Total Installed Cooling</div>
-              <div class="ci-val cool-val" id="chillerTotalKW">— kW</div>
-              <div class="ci-status" id="chillerSufficiency"></div>
+            <div class="scol-row">
+              <span class="scol-lbl">Solar Gain (Q☀)</span>
+              <span class="scol-val" style="color:var(--ios-blue)" id="s_qsolar">—</span>
+            </div>
+            <div class="scol-row total-row">
+              <span class="scol-lbl">Total Cooling Load</span>
+              <span class="scol-val" style="color:var(--ios-blue)" id="s_qcTotal">—</span>
+            </div>
+            <div class="scol-hero cool-hero">
+              <div class="sh-lbl">Required Cooling</div>
+              <div class="sh-num" id="s_coolRequired">—</div>
+              <div class="sh-sub">kW</div>
             </div>
           </div>
         </div>
-        <div class="manual-field" style="margin-top:10px;max-width:150px">
-          <label>Quantity (Units)</label>
-          <div style="display:flex;align-items:center;gap:6px">
-            <input type="number" class="ios-input" id="heaterQty" value="1" min="1" style="width:80px">
-            <span class="unit-label">nos</span>
+
+        <!-- WINTER COLUMN -->
+        <div class="season-col winter">
+          <div class="season-col-header winter">❄ Winter Conditions</div>
+
+          <!-- Heating -->
+          <div class="scol-block">
+            <div class="scol-title">🔥 Heating</div>
+            <div class="scol-row">
+              <span class="scol-lbl">Initial Heating (q1)</span>
+              <span class="scol-val" style="color:#FF6B35" id="w_q1h">—</span>
+            </div>
+            <div class="scol-row">
+              <span class="scol-lbl">Daily Heat Loss (q2)</span>
+              <span class="scol-val" style="color:#FF6B35" id="w_q2h">—</span>
+            </div>
+            <div class="scol-row total-row">
+              <span class="scol-lbl">Total Heating Load</span>
+              <span class="scol-val" style="color:#FF6B35" id="w_qhTotal">—</span>
+            </div>
+            <div class="scol-hero heat-hero">
+              <div class="sh-lbl">Required Heating</div>
+              <div class="sh-num" id="w_heatRequired">—</div>
+              <div class="sh-sub">kW</div>
+            </div>
+          </div>
+
+          <!-- Cooling -->
+          <div class="scol-block">
+            <div class="scol-title">❄️ Cooling</div>
+            <div class="scol-row">
+              <span class="scol-lbl">Initial Cooling (q1)</span>
+              <span class="scol-val" style="color:var(--ios-green)" id="w_q1c">—</span>
+            </div>
+            <div class="scol-row">
+              <span class="scol-lbl">Solar Gain (Q☀)</span>
+              <span class="scol-val" style="color:var(--ios-green)" id="w_qsolar">—</span>
+            </div>
+            <div class="scol-row total-row">
+              <span class="scol-lbl">Total Cooling Load</span>
+              <span class="scol-val" style="color:var(--ios-green)" id="w_qcTotal">—</span>
+            </div>
+            <div class="scol-hero cool-hero">
+              <div class="sh-lbl">Required Cooling</div>
+              <div class="sh-num" id="w_coolRequired">—</div>
+              <div class="sh-sub">kW</div>
+            </div>
           </div>
         </div>
-        <input type="hidden" id="chillerQty" value="1">
+      </div>
+
+      <!-- Governing load summary (used for unit selection) -->
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--label3);margin-bottom:8px">⚡ Governing Design Load (Max of Summer / Winter)</div>
+      <div class="governing-row">
+        <div class="governing-chip heat gc-heat">
+          <div class="gc-lbl">🔥 Design Heating Load</div>
+          <div class="gc-val" id="gov_heat">—</div>
+          <div class="gc-sub" id="gov_heat_sub">kW</div>
+        </div>
+        <div class="governing-chip cool gc-cool">
+          <div class="gc-lbl">❄ Design Cooling Load</div>
+          <div class="gc-val" id="gov_cool">—</div>
+          <div class="gc-sub" id="gov_cool_sub">kW</div>
+        </div>
       </div>
     </div>
 
-    <div style="padding:0 16px 16px">
-      <button class="calc-btn secondary" onclick="updateUnitSummary()">✓ Update Unit Summary & Verify Sizing</button>
-    </div>
-  </div>
+    <!-- ── UNIT SELECTION ── -->
+    <div id="secUnits">
+      <div class="section-header">
+        <div class="section-icon icon-purple">🏷</div>
+        <h2>Unit Selection</h2>
+      </div>
 
-  <!-- Unit Summary Box -->
-  <div class="unit-summary" id="unitSummaryBox">
-    <h3>✅ Equipment Summary</h3>
-    <div class="unit-sum-grid" id="unitSumContent"></div>
-  </div>
-</div>
+      <div class="card">
+        <div class="mode-toggle">
+          <button class="mode-btn active" id="modeBtn_brand" onclick="setSelectionMode('brand')">🏷 Brand Catalogue</button>
+          <button class="mode-btn" id="modeBtn_manual" onclick="setSelectionMode('manual')">✏️ Enter Manually</button>
+        </div>
 
-<!-- ── PROJECT DETAILS (Optional — appears after kW results) ── -->
-<div id="secProject" style="display:none">
-  <div class="section-header" style="cursor:pointer" onclick="toggleProjectDetails()">
-    <div class="section-icon icon-blue">📋</div>
-    <h2>Project Details <span style="font-size:12px;font-weight:500;color:var(--label3);margin-left:6px">— Optional</span></h2>
-    <div id="projToggleIcon" style="margin-left:auto;font-size:18px;color:var(--label3);transition:transform 0.25s">▼</div>
-  </div>
+        <!-- Brand panel -->
+        <div id="panel_brand">
+          <div style="padding:4px 16px 8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--label3)">Step A — Choose Brand</div>
+          <div class="brand-grid" id="brandBtns"></div>
 
-  <div id="projDetailsBody">
-    <div style="padding:10px 16px;font-size:12px;color:var(--label3);background:var(--fill3);border-radius:8px;margin-bottom:8px">
-      💡 Fill in project details to include them in the PDF report. All fields are optional.
-    </div>
-    <div class="project-card">
-      <label>Project Name</label>
-      <input type="text" class="ios-input full" id="projectName" placeholder="Enter project name…">
-      <div class="project-grid">
-        <div>
-          <label>Main Contractor</label>
-          <input type="text" class="ios-input full small" id="mainContractor" placeholder="Contractor name">
+          <div style="padding:4px 16px 8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--label3)">Step B — Number of Units</div>
+          <div class="qty-row">
+            <button class="qty-btn active" id="qtyBtn_1" onclick="setUnitQty(1)">1</button>
+            <button class="qty-btn" id="qtyBtn_2" onclick="setUnitQty(2)">2</button>
+            <button class="qty-btn" id="qtyBtn_3" onclick="setUnitQty(3)">3</button>
+            <button class="qty-btn" id="qtyBtn_4" onclick="setUnitQty(4)">4</button>
+          </div>
+          <div style="padding:0 16px 8px;font-size:12px;color:var(--label3)">💡 Load is split equally across units</div>
+
+          <div id="matchedModelsArea" style="display:none">
+            <div style="padding:4px 16px 8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--label3)">Step C — Matched Models</div>
+            <div id="matchedModelsGrid"></div>
+          </div>
         </div>
-        <div>
-          <label>Consultant</label>
-          <input type="text" class="ios-input full small" id="consultantName" placeholder="Consultant name">
+
+        <!-- Manual panel -->
+        <div id="panel_manual" style="display:none">
+          <div class="manual-card">
+            <h4>🔁 Reversible Heat Pump — Heater & Chiller</h4>
+            <div class="manual-row">
+              <div class="manual-field">
+                <label>Brand / Manufacturer</label>
+                <input type="text" class="ios-input full" id="heaterBrand" placeholder="e.g. AQUA, Fluidra">
+              </div>
+              <div class="manual-field">
+                <label>Model Code</label>
+                <input type="text" class="ios-input full" id="heaterModel" placeholder="e.g. PH2-02650-60HZ">
+              </div>
+            </div>
+            <input type="hidden" id="chillerBrand">
+            <input type="hidden" id="chillerModel">
+            <input type="hidden" id="comboCheck">
+            <input type="hidden" id="comboBrand">
+            <input type="hidden" id="comboModel">
+            <input type="hidden" id="comboQty" value="1">
+            <div class="manual-row" style="margin-top:10px">
+              <div class="manual-field">
+                <label>🔥 Heating Capacity</label>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <input type="number" class="ios-input" id="heaterKW" placeholder="e.g. 23.1" step="0.01" style="width:110px">
+                  <span class="unit-label">kW</span>
+                </div>
+                <div class="cap-installed heat">
+                  <div class="ci-lbl">Total Installed Heating</div>
+                  <div class="ci-val heat-val" id="heaterTotalKW">— kW</div>
+                  <div class="ci-status" id="heaterSufficiency"></div>
+                </div>
+              </div>
+              <div class="manual-field">
+                <label>❄️ Cooling Capacity</label>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <input type="number" class="ios-input" id="chillerKW" placeholder="e.g. 17.0" step="0.01" style="width:110px">
+                  <span class="unit-label">kW</span>
+                </div>
+                <div class="cap-installed cool">
+                  <div class="ci-lbl">Total Installed Cooling</div>
+                  <div class="ci-val cool-val" id="chillerTotalKW">— kW</div>
+                  <div class="ci-status" id="chillerSufficiency"></div>
+                </div>
+              </div>
+            </div>
+            <div class="manual-field" style="margin-top:10px;max-width:150px">
+              <label>Quantity (Units)</label>
+              <div style="display:flex;align-items:center;gap:6px">
+                <input type="number" class="ios-input" id="heaterQty" value="1" min="1" style="width:80px">
+                <span class="unit-label">nos</span>
+              </div>
+            </div>
+            <input type="hidden" id="chillerQty" value="1">
+          </div>
         </div>
-        <div>
-          <label>Sub Contractor</label>
-          <input type="text" class="ios-input full small" id="subContractor" placeholder="Sub contractor">
-        </div>
-        <div>
-          <label>Location</label>
-          <input type="text" class="ios-input full small" id="projectLocation" placeholder="e.g. Dubai, UAE">
+
+        <div style="padding:0 16px 16px">
+          <button class="calc-btn secondary" onclick="updateUnitSummary()">✓ Update Unit Summary & Verify Sizing</button>
         </div>
       </div>
-      <div style="margin-top:12px">
-        <label>Report Date</label>
-        <input type="date" id="projectDate" class="ios-input" style="width:auto;text-align:left;color-scheme:dark;color:white;background:rgba(255,255,255,0.1);border-color:transparent;">
+
+      <!-- Unit Summary Box -->
+      <div class="unit-summary" id="unitSummaryBox">
+        <h3>✅ Equipment Summary</h3>
+        <div class="unit-sum-grid" id="unitSumContent"></div>
       </div>
     </div>
-  </div>
-</div>
-```
+
+    <!-- ── PROJECT DETAILS (Optional — appears after kW results) ── -->
+    <div id="secProject" style="display:none">
+      <div class="section-header" style="cursor:pointer" onclick="toggleProjectDetails()">
+        <div class="section-icon icon-blue">📋</div>
+        <h2>Project Details <span style="font-size:12px;font-weight:500;color:var(--label3);margin-left:6px">— Optional</span></h2>
+        <div id="projToggleIcon" style="margin-left:auto;font-size:18px;color:var(--label3);transition:transform 0.25s">▼</div>
+      </div>
+
+      <div id="projDetailsBody">
+        <div style="padding:10px 16px;font-size:12px;color:var(--label3);background:var(--fill3);border-radius:8px;margin-bottom:8px">
+          💡 Fill in project details to include them in the PDF report. All fields are optional.
+        </div>
+        <div class="project-card">
+          <label>Project Name</label>
+          <input type="text" class="ios-input full" id="projectName" placeholder="Enter project name…">
+          <div class="project-grid">
+            <div>
+              <label>Main Contractor</label>
+              <input type="text" class="ios-input full small" id="mainContractor" placeholder="Contractor name">
+            </div>
+            <div>
+              <label>Consultant</label>
+              <input type="text" class="ios-input full small" id="consultantName" placeholder="Consultant name">
+            </div>
+            <div>
+              <label>Sub Contractor</label>
+              <input type="text" class="ios-input full small" id="subContractor" placeholder="Sub contractor">
+            </div>
+            <div>
+              <label>Location</label>
+              <input type="text" class="ios-input full small" id="projectLocation" placeholder="e.g. Dubai, UAE">
+            </div>
+          </div>
+          <div style="margin-top:12px">
+            <label>Report Date</label>
+            <input type="date" id="projectDate" class="ios-input" style="width:auto;text-align:left;color-scheme:dark;color:white;background:rgba(255,255,255,0.1);border-color:transparent;">
+          </div>
+        </div>
+      </div>
+    </div>
 
   </div><!-- /results-section -->
 
@@ -2020,7 +1995,6 @@ body {
 <!-- ═══════════════════
      FOOTER
      ═══════════════════ -->
-
 <footer class="app-footer">
   <div class="footer-logo">🌡️ AquaCalc</div>
   <p class="footer-desc">Professional swimming pool heat pump sizing calculator for engineers, consultants, and contractors in the UAE and Middle East.</p>
@@ -2055,7 +2029,6 @@ body {
 <!-- ═══════════════════
      JAVASCRIPT
      ═══════════════════ -->
-
 <script>
 // ── GLOBALS ──
 let results = {};
@@ -3230,48 +3203,206 @@ function generatePDF() {
   `);
   H.push('</style></head><body><div class="page">');
 
-// ── HEADER ──
-H.push(`<div class="doc-header"> <div> <div class="doc-title">Pool Heat Cool Unit Sizing</div> <div class="doc-subtitle">Swimming Pool Heater &amp; Chiller Sizing</div> </div> <div class="doc-meta"> <div><strong>Project:</strong> ${projectName}</div> <div><strong>Date:</strong> ${date}</div> <div><strong>Location:</strong> ${location}</div> </div> </div>`);
+  // ── HEADER ──
+  H.push(`
+    <div class="doc-header">
+      <div>
+        <div class="doc-title">Pool Heat Cool Unit Sizing</div>
+        <div class="doc-subtitle">Swimming Pool Heater &amp; Chiller Sizing</div>
+      </div>
+      <div class="doc-meta">
+        <div><strong>Project:</strong> ${projectName}</div>
+        <div><strong>Date:</strong> ${date}</div>
+        <div><strong>Location:</strong> ${location}</div>
+      </div>
+    </div>
+  `);
 
-// ── 1. PROJECT INFORMATION ──
-H.push(`<div class="section"> <div class="section-hdr">1. Project Information</div> <table> <tbody> <tr><td class="td-label" style="width:28%">Project Name</td><td class="td-val">${projectName}</td><td class="td-label" style="width:22%">Location</td><td class="td-val">${location}</td></tr> <tr><td class="td-label">Main Contractor</td><td class="td-val">${mainContractor}</td><td class="td-label">Consultant</td><td class="td-val">${consultantName}</td></tr> <tr><td class="td-label">Sub Contractor</td><td class="td-val" colspan="3">${subContractor}</td></tr> </tbody> </table> </div>`);
+  // ── 1. PROJECT INFORMATION ──
+  H.push(`
+    <div class="section">
+      <div class="section-hdr">1. Project Information</div>
+      <table>
+        <tbody>
+          <tr><td class="td-label" style="width:28%">Project Name</td><td class="td-val">${projectName}</td><td class="td-label" style="width:22%">Location</td><td class="td-val">${location}</td></tr>
+          <tr><td class="td-label">Main Contractor</td><td class="td-val">${mainContractor}</td><td class="td-label">Consultant</td><td class="td-val">${consultantName}</td></tr>
+          <tr><td class="td-label">Sub Contractor</td><td class="td-val" colspan="3">${subContractor}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  `);
 
-// ── 2. POOL PARAMETERS ──
-const poolSysType = typeof poolSystemType !== ‘undefined’ ? poolSystemType : ‘overflow’;
-H.push(`<div class="section"> <div class="section-hdr blue">2. Pool Parameters</div> <table> <thead><tr><th style="width:35%">Parameter</th><th>Value / Description</th><th style="width:18%">Summer</th><th style="width:18%">Winter</th></tr></thead> <tbody> <tr><td class="td-label">Pool System Type</td><td class="td-val" colspan="3">${poolSysType === 'overflow' ? '♾️ Overflow Pool' : '🌊 Skimmer Pool'}</td></tr> <tr><td class="td-label">Pool Surface Area (A)</td><td class="td-sum" colspan="3">${n2(area)} m²</td></tr> <tr><td class="td-label">Pool Volume (V)</td><td class="td-val" colspan="3">${n2(vol)} m³ &nbsp;(${(vol*1000).toFixed(0)} L)</td></tr> ${totalVol > vol ?`<tr><td class="td-label">Total System Water Volume</td><td class="td-sum" colspan="3">${n2(totalVol)} m³  (${(totalVol*1000).toFixed(0)} L)</td></tr>`: ''} <tr><td class="td-label">Initial Water Temp (T1)</td><td></td><td class="td-heat">${rS.T1||0} °C</td><td class="td-cool">${rW.T1||0} °C</td></tr> <tr><td class="td-label">Desired Pool Temp (T2)</td><td></td><td class="td-heat">${rS.T2||0} °C</td><td class="td-cool">${rW.T2||0} °C</td></tr> <tr><td class="td-label">Ambient Air Temp (T3)</td><td></td><td class="td-heat">${rS.T3||0} °C</td><td class="td-cool">${rW.T3||0} °C</td></tr> <tr><td class="td-label">ΔT1 (T2 − T1)</td><td></td><td class="td-heat">${n2((rS.T2||0)-(rS.T1||0))} K</td><td class="td-cool">${n2((rW.T2||0)-(rW.T1||0))} K</td></tr> <tr><td class="td-label">Heat-up Period (θ1)</td><td class="td-val" colspan="3">${document.getElementById('theta1').value || 48} hrs</td></tr> <tr><td class="td-label">Daily Running Hours (θ2)</td><td class="td-val" colspan="3">${document.getElementById('theta2').value || 16} hrs/day</td></tr> </tbody> </table> </div>`);
+  // ── 2. POOL PARAMETERS ──
+  const poolSysType = typeof poolSystemType !== 'undefined' ? poolSystemType : 'overflow';
+  H.push(`
+    <div class="section">
+      <div class="section-hdr blue">2. Pool Parameters</div>
+      <table>
+        <thead><tr><th style="width:35%">Parameter</th><th>Value / Description</th><th style="width:18%">Summer</th><th style="width:18%">Winter</th></tr></thead>
+        <tbody>
+          <tr><td class="td-label">Pool System Type</td><td class="td-val" colspan="3">${poolSysType === 'overflow' ? '♾️ Overflow Pool' : '🌊 Skimmer Pool'}</td></tr>
+          <tr><td class="td-label">Pool Surface Area (A)</td><td class="td-sum" colspan="3">${n2(area)} m²</td></tr>
+          <tr><td class="td-label">Pool Volume (V)</td><td class="td-val" colspan="3">${n2(vol)} m³ &nbsp;(${(vol*1000).toFixed(0)} L)</td></tr>
+          ${totalVol > vol ? `<tr><td class="td-label">Total System Water Volume</td><td class="td-sum" colspan="3">${n2(totalVol)} m³ &nbsp;(${(totalVol*1000).toFixed(0)} L)</td></tr>` : ''}
+          <tr><td class="td-label">Initial Water Temp (T1)</td><td></td><td class="td-heat">${rS.T1||0} °C</td><td class="td-cool">${rW.T1||0} °C</td></tr>
+          <tr><td class="td-label">Desired Pool Temp (T2)</td><td></td><td class="td-heat">${rS.T2||0} °C</td><td class="td-cool">${rW.T2||0} °C</td></tr>
+          <tr><td class="td-label">Ambient Air Temp (T3)</td><td></td><td class="td-heat">${rS.T3||0} °C</td><td class="td-cool">${rW.T3||0} °C</td></tr>
+          <tr><td class="td-label">ΔT1 (T2 − T1)</td><td></td><td class="td-heat">${n2((rS.T2||0)-(rS.T1||0))} K</td><td class="td-cool">${n2((rW.T2||0)-(rW.T1||0))} K</td></tr>
+          <tr><td class="td-label">Heat-up Period (θ1)</td><td class="td-val" colspan="3">${document.getElementById('theta1').value || 48} hrs</td></tr>
+          <tr><td class="td-label">Daily Running Hours (θ2)</td><td class="td-val" colspan="3">${document.getElementById('theta2').value || 16} hrs/day</td></tr>
+        </tbody>
+      </table>
+    </div>
+  `);
 
-// ── 3. HEATING CAPACITY ──
-H.push(`<div class="section"> <div class="section-hdr" style="background:#8b2500">3. Heating Capacity</div> <table> <thead><tr><th style="width:35%">Parameter</th><th>Formula</th><th style="width:18%">Summer</th><th style="width:18%">Winter</th></tr></thead> <tbody> <tr><td class="td-label">Initial Heating (q1)</td><td class="td-formula">V × ΔT1 × 1163 / θ1 × w</td><td class="td-heat">${n2(rS.q1h)} kW</td><td class="td-cool">${n2(rW.q1h)} kW</td></tr> <tr><td class="td-label">Daily Heat Loss (q2)</td><td class="td-formula">A × ΔT2 × 20 / θ2 × w</td><td class="td-heat">${n2(rS.q2h)} kW</td><td class="td-cool">${n2(rW.q2h)} kW</td></tr> <tr class="tr-total"><td colspan="2" style="font-size:9.5pt;letter-spacing:0.3px">TOTAL HEATING LOAD</td><td>${n2(rS.qhTotal)} kW</td><td>${n2(rW.qhTotal)} kW</td></tr> </tbody> </table> </div>`);
+  // ── 3. HEATING CAPACITY ──
+  H.push(`
+    <div class="section">
+      <div class="section-hdr" style="background:#8b2500">3. Heating Capacity</div>
+      <table>
+        <thead><tr><th style="width:35%">Parameter</th><th>Formula</th><th style="width:18%">Summer</th><th style="width:18%">Winter</th></tr></thead>
+        <tbody>
+          <tr><td class="td-label">Initial Heating (q1)</td><td class="td-formula">V × ΔT1 × 1163 / θ1 × w</td><td class="td-heat">${n2(rS.q1h)} kW</td><td class="td-cool">${n2(rW.q1h)} kW</td></tr>
+          <tr><td class="td-label">Daily Heat Loss (q2)</td><td class="td-formula">A × ΔT2 × 20 / θ2 × w</td><td class="td-heat">${n2(rS.q2h)} kW</td><td class="td-cool">${n2(rW.q2h)} kW</td></tr>
+          <tr class="tr-total"><td colspan="2" style="font-size:9.5pt;letter-spacing:0.3px">TOTAL HEATING LOAD</td><td>${n2(rS.qhTotal)} kW</td><td>${n2(rW.qhTotal)} kW</td></tr>
+        </tbody>
+      </table>
+    </div>
+  `);
 
-// ── 4. COOLING CAPACITY ──
-H.push(`<div class="section"> <div class="section-hdr" style="background:#004e8c">4. Cooling Capacity</div> <table> <thead><tr><th style="width:35%">Parameter</th><th>Formula</th><th style="width:18%">Summer</th><th style="width:18%">Winter</th></tr></thead> <tbody> <tr><td class="td-label">Initial Cooling (q1)</td><td class="td-formula">V × ΔTc × 1163 / θ1 × w</td><td class="td-cool">${n2(rS.q1c)} kW</td><td class="td-cool">${n2(rW.q1c)} kW</td></tr> <tr><td class="td-label">Solar Heat Gain (Q☀)</td><td class="td-formula">A × Irr × Hrs / θ</td><td class="td-heat">${n2(rS.qsolar)} kW</td><td class="td-heat">${n2(rW.qsolar)} kW</td></tr> <tr class="tr-total"><td colspan="2" style="font-size:9.5pt;letter-spacing:0.3px">TOTAL COOLING LOAD</td><td>${n2(rS.qcTotal)} kW</td><td>${n2(rW.qcTotal)} kW</td></tr> </tbody> </table> </div>`);
+  // ── 4. COOLING CAPACITY ──
+  H.push(`
+    <div class="section">
+      <div class="section-hdr" style="background:#004e8c">4. Cooling Capacity</div>
+      <table>
+        <thead><tr><th style="width:35%">Parameter</th><th>Formula</th><th style="width:18%">Summer</th><th style="width:18%">Winter</th></tr></thead>
+        <tbody>
+          <tr><td class="td-label">Initial Cooling (q1)</td><td class="td-formula">V × ΔTc × 1163 / θ1 × w</td><td class="td-cool">${n2(rS.q1c)} kW</td><td class="td-cool">${n2(rW.q1c)} kW</td></tr>
+          <tr><td class="td-label">Solar Heat Gain (Q☀)</td><td class="td-formula">A × Irr × Hrs / θ</td><td class="td-heat">${n2(rS.qsolar)} kW</td><td class="td-heat">${n2(rW.qsolar)} kW</td></tr>
+          <tr class="tr-total"><td colspan="2" style="font-size:9.5pt;letter-spacing:0.3px">TOTAL COOLING LOAD</td><td>${n2(rS.qcTotal)} kW</td><td>${n2(rW.qcTotal)} kW</td></tr>
+        </tbody>
+      </table>
+    </div>
+  `);
 
-// ── PAGE BREAK before Equipment ──
-H.push(’<div class="page-break-before"></div>’);
+  // ── PAGE BREAK before Equipment ──
+  H.push('<div class="page-break-before"></div>');
 
-// ── 5. GOVERNING DESIGN LOADS ──
-const govHeatSeason = rS.qhTotal >= rW.qhTotal ? ‘Summer’ : ‘Winter’;
-const govCoolSeason = rS.qcTotal >= rW.qcTotal ? ‘Summer’ : ‘Winter’;
-H.push(`<div class="section"> <div class="section-hdr green">5. Governing Design Loads (Max of Summer / Winter)</div> <div class="gov-row"> <div class="gov-cell"> <div class="gov-lbl">🔥 Design Heating Load</div> <div class="gov-val heat">${n2(reqHeat)} kW</div> <div class="gov-sub">Governing season: ${govHeatSeason}</div> </div> <div class="gov-cell"> <div class="gov-lbl">❄ Design Cooling Load</div> <div class="gov-val cool">${n2(reqCool)} kW</div> <div class="gov-sub">Governing season: ${govCoolSeason}</div> </div> <div class="gov-cell"> <div class="gov-lbl">Heat-up Period (θ1)</div> <div class="gov-val" style="font-size:13pt">${document.getElementById('theta1').value || 48} hrs</div> <div class="gov-sub">Initial heat-up time</div> </div> <div class="gov-cell"> <div class="gov-lbl">Wind Factor (w)</div> <div class="gov-val" style="font-size:13pt">${(windData[selWind]||{h:1}).h.toFixed(2)}</div> <div class="gov-sub">At ${selWind} km/h</div> </div> </div> </div>`);
+  // ── 5. GOVERNING DESIGN LOADS ──
+  const govHeatSeason = rS.qhTotal >= rW.qhTotal ? 'Summer' : 'Winter';
+  const govCoolSeason = rS.qcTotal >= rW.qcTotal ? 'Summer' : 'Winter';
+  H.push(`
+    <div class="section">
+      <div class="section-hdr green">5. Governing Design Loads (Max of Summer / Winter)</div>
+      <div class="gov-row">
+        <div class="gov-cell">
+          <div class="gov-lbl">🔥 Design Heating Load</div>
+          <div class="gov-val heat">${n2(reqHeat)} kW</div>
+          <div class="gov-sub">Governing season: ${govHeatSeason}</div>
+        </div>
+        <div class="gov-cell">
+          <div class="gov-lbl">❄ Design Cooling Load</div>
+          <div class="gov-val cool">${n2(reqCool)} kW</div>
+          <div class="gov-sub">Governing season: ${govCoolSeason}</div>
+        </div>
+        <div class="gov-cell">
+          <div class="gov-lbl">Heat-up Period (θ1)</div>
+          <div class="gov-val" style="font-size:13pt">${document.getElementById('theta1').value || 48} hrs</div>
+          <div class="gov-sub">Initial heat-up time</div>
+        </div>
+        <div class="gov-cell">
+          <div class="gov-lbl">Wind Factor (w)</div>
+          <div class="gov-val" style="font-size:13pt">${(windData[selWind]||{h:1}).h.toFixed(2)}</div>
+          <div class="gov-sub">At ${selWind} km/h</div>
+        </div>
+      </div>
+    </div>
+  `);
 
-// ── 6. EQUIPMENT SELECTED ──
-const heatOk = instHeat >= reqHeat;
-const coolOk = instCool >= reqCool;
-H.push(`<div class="section"> <div class="section-hdr" style="background:#163352">6. Equipment Selected</div> <table class="eq-table"> <tbody> <tr> <td style="width:34%;background:#f0f4f8;border-bottom:1px solid #d8e2ea"> <span class="eq-lbl">Heater Brand &amp; Model</span> <span class="eq-val" style="font-size:11pt">${hBrand}</span> <div class="eq-sub">${hModel}</div> </td> <td style="width:22%;background:#f0f4f8;border-bottom:1px solid #d8e2ea"> <span class="eq-lbl">No. of Units</span> <span class="eq-val">${hQty}</span> <div class="eq-sub">Heat pump unit${hQty > 1 ? 's' : ''}</div> </td> <td style="width:22%;background:#f0f4f8;border-bottom:1px solid #d8e2ea"> <span class="eq-lbl">Heating Capacity / Unit</span> <span class="eq-val" style="color:#c04000">${hKW.toFixed(1)} kW</span> <div class="eq-sub">Per unit</div> </td> <td style="background:#f0f4f8;border-bottom:1px solid #d8e2ea"> <span class="eq-lbl">Cooling Capacity / Unit</span> <span class="eq-val" style="color:#005fa8">${cKW.toFixed(1)} kW</span> <div class="eq-sub">Per unit</div> </td> </tr> <tr> <td colspan="2"> <span class="eq-lbl">Total Installed Heating</span> <span class="eq-val ${heatOk ? 'eq-ok' : 'eq-warn'}">${instHeat.toFixed(1)} kW</span> <div class="eq-sub">${hQty} × ${hKW.toFixed(1)} kW</div> </td> <td colspan="2"> <span class="eq-lbl">Required Heating (Design)</span> <span class="eq-val">${n2(reqHeat)} kW</span> <div class="eq-sub ${heatOk ? 'eq-ok' : 'eq-warn'}">${heatOk ? '✔ Adequate' : '⚠ Undersized'}</div> </td> </tr> <tr> <td colspan="2"> <span class="eq-lbl">Total Installed Cooling</span> <span class="eq-val ${coolOk ? 'eq-ok' : 'eq-warn'}">${instCool.toFixed(1)} kW</span> <div class="eq-sub">${hQty} × ${cKW.toFixed(1)} kW</div> </td> <td colspan="2"> <span class="eq-lbl">Required Cooling (Design)</span> <span class="eq-val">${n2(reqCool)} kW</span> <div class="eq-sub ${coolOk ? 'eq-ok' : 'eq-warn'}">${coolOk ? '✔ Adequate' : '⚠ Undersized'}</div> </td> </tr> </tbody> </table> <div style="padding:7pt 10pt;font-size:8pt;color:#4a5c6e;background:#f8fafc;border-top:1px solid #e4eaf0"> ℹ Reversible heat pump — same unit operates in both heating and cooling modes. </div> </div>`);
+  // ── 6. EQUIPMENT SELECTED ──
+  const heatOk = instHeat >= reqHeat;
+  const coolOk = instCool >= reqCool;
+  H.push(`
+    <div class="section">
+      <div class="section-hdr" style="background:#163352">6. Equipment Selected</div>
+      <table class="eq-table">
+        <tbody>
+          <tr>
+            <td style="width:34%;background:#f0f4f8;border-bottom:1px solid #d8e2ea">
+              <span class="eq-lbl">Heater Brand &amp; Model</span>
+              <span class="eq-val" style="font-size:11pt">${hBrand}</span>
+              <div class="eq-sub">${hModel}</div>
+            </td>
+            <td style="width:22%;background:#f0f4f8;border-bottom:1px solid #d8e2ea">
+              <span class="eq-lbl">No. of Units</span>
+              <span class="eq-val">${hQty}</span>
+              <div class="eq-sub">Heat pump unit${hQty > 1 ? 's' : ''}</div>
+            </td>
+            <td style="width:22%;background:#f0f4f8;border-bottom:1px solid #d8e2ea">
+              <span class="eq-lbl">Heating Capacity / Unit</span>
+              <span class="eq-val" style="color:#c04000">${hKW.toFixed(1)} kW</span>
+              <div class="eq-sub">Per unit</div>
+            </td>
+            <td style="background:#f0f4f8;border-bottom:1px solid #d8e2ea">
+              <span class="eq-lbl">Cooling Capacity / Unit</span>
+              <span class="eq-val" style="color:#005fa8">${cKW.toFixed(1)} kW</span>
+              <div class="eq-sub">Per unit</div>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="2">
+              <span class="eq-lbl">Total Installed Heating</span>
+              <span class="eq-val ${heatOk ? 'eq-ok' : 'eq-warn'}">${instHeat.toFixed(1)} kW</span>
+              <div class="eq-sub">${hQty} × ${hKW.toFixed(1)} kW</div>
+            </td>
+            <td colspan="2">
+              <span class="eq-lbl">Required Heating (Design)</span>
+              <span class="eq-val">${n2(reqHeat)} kW</span>
+              <div class="eq-sub ${heatOk ? 'eq-ok' : 'eq-warn'}">${heatOk ? '✔ Adequate' : '⚠ Undersized'}</div>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="2">
+              <span class="eq-lbl">Total Installed Cooling</span>
+              <span class="eq-val ${coolOk ? 'eq-ok' : 'eq-warn'}">${instCool.toFixed(1)} kW</span>
+              <div class="eq-sub">${hQty} × ${cKW.toFixed(1)} kW</div>
+            </td>
+            <td colspan="2">
+              <span class="eq-lbl">Required Cooling (Design)</span>
+              <span class="eq-val">${n2(reqCool)} kW</span>
+              <div class="eq-sub ${coolOk ? 'eq-ok' : 'eq-warn'}">${coolOk ? '✔ Adequate' : '⚠ Undersized'}</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="padding:7pt 10pt;font-size:8pt;color:#4a5c6e;background:#f8fafc;border-top:1px solid #e4eaf0">
+        ℹ Reversible heat pump — same unit operates in both heating and cooling modes.
+      </div>
+    </div>
+  `);
 
-// ── DISCLAIMER ──
-H.push(`<div class="disclaimer"> ⚠ <strong>Disclaimer:</strong> Results are indicative only. Always verify against manufacturer data sheets, site conditions, and applicable engineering codes. A qualified engineer should confirm final equipment selection. </div>`);
+  // ── DISCLAIMER ──
+  H.push(`
+    <div class="disclaimer">
+      ⚠ <strong>Disclaimer:</strong> Results are indicative only. Always verify against manufacturer data sheets, site conditions, and applicable engineering codes. A qualified engineer should confirm final equipment selection.
+    </div>
+  `);
 
-// ── FOOTER ──
-H.push(`<div class="doc-footer"> <span>AquaCalc — Pool Heat Cool Unit Sizing</span> <span>Project: ${projectName} &nbsp;|&nbsp; ${date}</span> </div>`);
+  // ── FOOTER ──
+  H.push(`
+    <div class="doc-footer">
+      <span>AquaCalc — Pool Heat Cool Unit Sizing</span>
+      <span>Project: ${projectName} &nbsp;|&nbsp; ${date}</span>
+    </div>
+  `);
 
-H.push(’</div></body></html>’);
+  H.push('</div></body></html>');
 
-const win = window.open(’’, ‘_blank’, ‘width=960,height=750,scrollbars=yes’);
-win.document.write(H.join(’\n’));
-win.document.close();
-win.focus();
-setTimeout(() => win.print(), 900);
+  const win = window.open('', '_blank', 'width=960,height=750,scrollbars=yes');
+  win.document.write(H.join('\n'));
+  win.document.close();
+  win.focus();
+  setTimeout(() => win.print(), 900);
 }
 
 // ── INIT ──
@@ -3280,13 +3411,12 @@ calcDeltas();
 updateWindFactors();
 updateSolarCalc();
 
-// Set today’s date
+// Set today's date
 (function() {
-const d  = new Date();
-const el = document.getElementById(‘projectDate’);
-if (el) el.value = d.toISOString().split(‘T’)[0];
+  const d  = new Date();
+  const el = document.getElementById('projectDate');
+  if (el) el.value = d.toISOString().split('T')[0];
 })();
 </script>
-
 </body>
 </html>
